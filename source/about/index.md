@@ -10,7 +10,7 @@ highlight_shrink: false
 ---
 
 ## 作者
-![author](/images/v2-fd5205567a558c1bc4d1d88b9fa7ba0d_r.jpg)
+![author](/images/v2-fd5205567a558c1bc4d1d88b9fa7ba0d_r.webp)
 - CQUer
 - Coder
 - AI4science

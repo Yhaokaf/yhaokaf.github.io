@@ -9,7 +9,7 @@ timezone: ''
 
 # URL
 ## 这里负责文章的信息页面
-url: https://Yhaokaf.github.io
+url: https://yhaokaf.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -46,10 +46,6 @@ highlight:
   tab_replace: ''
   wrap: true
   hljs: false
-prismjs:
-  preprocess: true
-  line_number: true
-  tab_replace: ''
 
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
@@ -103,13 +99,3 @@ deploy:
 
 aplayer:
   meting: true
-
-
-kramed:
-  gfm: true
-  pedantic: false
-  sanitize: false
-  tables: true
-  breaks: true
-  smartLists: true
-  smartypants: true

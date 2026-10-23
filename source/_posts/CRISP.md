@@ -4,11 +4,11 @@ tags: [药物扰动,单细胞测序,LLM]
 date: 2025.10.25
 updated: 2025.10.25
 categories: [paper reading]
-cover: /images/model/CRISP/image-20251021215731224.png
+cover: /images/model/CRISP/image-20251021215731224.webp
 ---
 # CRISP药物扰动
 
-![image-20251013192030100](/images/model/CRISP/image-20251021215731224.png)
+![image-20251013192030100](/images/model/CRISP/image-20251021215731224.webp)
 
 ### a. 宏观流程与应用 (Fig. 1a)
 

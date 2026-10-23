@@ -4,7 +4,7 @@ tags: [药物扰动,单细胞测序]
 date: 2025-11-6
 updated: 2025-11-8
 categories: [paper reading]
-cover: /images/model/CellFlow/model.png
+cover: /images/model/CellFlow/model.webp
 mathjax: true
 ---
 # CellFlow：用流动匹配建模复杂扰动
@@ -19,7 +19,7 @@ mathjax: true
 
 ## 文章总览
 
-![total_view](/images/model/CellFlow/exported_image.png)
+![total_view](/images/model/CellFlow/exported_image.webp)
 
 
 
@@ -90,7 +90,7 @@ mathjax: true
 
 ## 模型架构
 
-![model](/images/model/CellFlow/model.png)
+![model](/images/model/CellFlow/model.webp)
 
 ### 1. 整体结构
 

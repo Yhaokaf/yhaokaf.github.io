@@ -4,7 +4,7 @@ tags: [空间转录组,LLM,Transformer]
 date: 2025-11-2
 updated: 2025-11-2
 categories: [paper reading]
-cover: /images/model/Nicheformer/model.png
+cover: /images/model/Nicheformer/model.webp
 mathjax: true
 ---
 
@@ -22,7 +22,7 @@ mathjax: true
 
 ## 文章总览
 
-![total_view](/images/model/Nicheformer/exported_image.png)
+![total_view](/images/model/Nicheformer/exported_image.webp)
 
 ### **研究目标：**
 
@@ -54,7 +54,7 @@ mathjax: true
 
 ## 模型架构
 
-![model](/images/model/Nicheformer/model.png)
+![model](/images/model/Nicheformer/model.webp)
 
 Nicheformer 基于 Transformer 架构构建，具体结构如下：
 

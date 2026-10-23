@@ -4,7 +4,7 @@ tags: [空间转录组,多模态整合,GAT]
 date: 2025-10-25
 updated: 2025-10-25
 categories: [paper reading]
-cover: /images/model/MultiGATE/image-20251025113931777.png
+cover: /images/model/MultiGATE/image-20251025113931777.webp
 mathjax: true
 ---
 # MultiGATE空间转录组多模态整合
@@ -44,7 +44,7 @@ mathjax: true
 
 
 ## 模型架构
-![MultiGATE](/images/model/MultiGATE/image-20251025113931777.png)
+![MultiGATE](/images/model/MultiGATE/image-20251025113931777.webp)
 
 ### 1️⃣ 跨模态注意力机制
 
