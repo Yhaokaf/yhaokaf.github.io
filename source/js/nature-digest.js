@@ -292,7 +292,7 @@
           '</div>' +
           '</div>' +
           '<div class="nd-meta-lines">' +
-          '<div class="nd-meta-line"><span class="nd-meta-label">追踪机制：</span>GitHub Actions 每 3 天自动检索 PubMed（回溯 4 天 + PMID 去重），同步生成归档速递文章与本交互文献库。</div>' +
+          '<div class="nd-meta-line"><span class="nd-meta-label">追踪机制：</span>GitHub Actions 每 3 天自动检索 PubMed（回溯 4 天 + PMID 去重），静默更新本交互文献库，不打扰主站原创文章流。</div>' +
           '</div>' +
           '</div>' +
           '<div class="nd-toolbar">' +

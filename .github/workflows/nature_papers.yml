@@ -45,18 +45,18 @@ jobs:
           DAYS_BACK: ${{ inputs.days_back || '4' }}
         run: python tools/update_nature_papers.py --days "$DAYS_BACK"
 
-      - name: Commit and push updated post
+      - name: Commit and push updated radar data
         id: commit
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source/_posts source/data/nature_papers.json data/seen_pmids.json 2>/dev/null || true
+          git add source/data/nature_papers.json data/seen_pmids.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No new papers to commit."
             echo "updated=false" >> "$GITHUB_OUTPUT"
           else
             TODAY=$(TZ='Asia/Shanghai' date +%Y-%m-%d)
-            git commit -m "chore: update Nature DL bioinfo papers ($TODAY)"
+            git commit -m "chore: update Nature papers radar ($TODAY)"
             git push origin HEAD:source
             echo "updated=true" >> "$GITHUB_OUTPUT"
           fi
