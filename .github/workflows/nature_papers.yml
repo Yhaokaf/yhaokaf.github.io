@@ -1,0 +1,69 @@
+name: Update Nature DL Bioinfo Papers
+
+on:
+  schedule:
+    # 每 3 天 UTC 01:00（北京时间 09:00）自动运行一次
+    - cron: "0 1 */3 * *"
+  workflow_dispatch:
+    inputs:
+      days_back:
+        description: "回溯查询天数（默认 4 天，防 PubMed 索引延迟）"
+        required: false
+        default: "4"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nature-dl-bioinfo-papers
+  cancel-in-progress: false
+
+jobs:
+  fetch-papers:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    steps:
+      - name: Checkout Hexo source branch
+        uses: actions/checkout@v4
+        with:
+          ref: source
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install requests
+
+      - name: Fetch Nature DL bioinfo papers
+        id: fetch
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          DAYS_BACK: ${{ inputs.days_back || '4' }}
+        run: python tools/update_nature_papers.py --days "$DAYS_BACK"
+
+      - name: Commit and push updated post
+        id: commit
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/_posts data/seen_pmids.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No new papers to commit."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          else
+            TODAY=$(TZ='Asia/Shanghai' date +%Y-%m-%d)
+            git commit -m "chore: update Nature DL bioinfo papers ($TODAY)"
+            git push origin HEAD:source
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: fetch-papers
+    if: needs.fetch-papers.outputs.updated == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: write

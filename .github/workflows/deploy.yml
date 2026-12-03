@@ -1,0 +1,45 @@
+name: Build and Deploy Hexo Site
+
+on:
+  push:
+    branches:
+      - source
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hexo-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Hexo source branch
+        uses: actions/checkout@v4
+        with:
+          ref: source
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Hexo static files
+        run: npx hexo clean && npx hexo generate
+
+      - name: Deploy to master branch (GitHub Pages)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: master
+          publish_dir: ./public
+          force_orphan: true
+          commit_message: "chore: deploy Hexo site"
